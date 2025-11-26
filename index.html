@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Maharashtra — Contact Form</title>
+<style>
+  :root{
+    --saffron: #FF9933;
+    --deep-saffron:#e67e22;
+    --green: #2e8b57;
+    --muted:#f6f5f3;
+    --card:#ffffff;
+    --text:#1f2933;
+    --accent:#0b5563;
+    --shadow: 0 8px 24px rgba(17,24,39,0.08);
+    --radius:14px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    background: linear-gradient(180deg, #fffefe 0%, #fbfbfa 50%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  .wrap{
+    min-height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 20px;
+    box-sizing:border-box;
+  }
+
+  .card{
+    width: 980px;
+    max-width:100%;
+    background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.99));
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns: 420px 1fr;
+    overflow:hidden;
+    gap:0;
+  }
+
+  /* Left panel: visual + microcopy */
+  .left {
+    padding:28px;
+    background:
+      radial-gradient(800px 300px at 10% 10%, rgba(255,153,51,0.06), transparent 10%),
+      linear-gradient(180deg, rgba(255,153,51,0.02), rgba(46,139,87,0.01));
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:14px;
+  }
+
+  .branding{
+    display:flex;
+    gap:14px;
+    align-items:center;
+  }
+  .logo {
+    width:64px;
+    height:64px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--saffron),var(--deep-saffron));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:700;
+    box-shadow: 0 6px 18px rgba(230,120,40,0.18);
+    flex-shrink:0;
+  }
+  .brand-text h1{
+    margin:0;font-size:18px;
+    letter-spacing:0.1px;
+  }
+  .brand-text p{margin:0;color:#556067;font-size:13px}
+
+  .hero-illustration{
+    width:100%;
+    display:block;
+    margin-top:6px;
+    border-radius:10px;
+    overflow:hidden;
+    position:relative;
+    aspect-ratio: 4/3;
+    background:linear-gradient(120deg, rgba(255,153,51,0.06), rgba(46,139,87,0.03));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  /* subtle map silhouette (SVG inline) */
+  .hero-illustration svg{
+    width:85%;
+    height:auto;
+    opacity:0.12;
+    filter: blur(0.2px) drop-shadow(0 2px 8px rgba(0,0,0,0.02));
+  }
+
+  .left p.note{
+    margin:0;color:#59646a;font-size:13px;
+  }
+
+  .warli {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    justify-content:flex-start;
+    margin-top:8px;
+  }
+
+  .warli svg{ width:48px; height:48px; opacity:0.9; }
+
+  /* Right panel: form */
+  .right{
+    padding:34px;
+    background:linear-gradient(180deg, var(--card), var(--muted));
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  form {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .row {
+    display:flex;
+    gap:12px;
+  }
+
+  label{
+    font-size:13px;
+    color:#39424a;
+    display:block;
+    margin-bottom:6px;
+  }
+  input[type="text"], input[type="tel"], select, textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #e6eaec;
+    background:white;
+    box-sizing:border-box;
+    font-size:14px;
+    outline:none;
+    transition:box-shadow .15s, border-color .12s;
+  }
+  input:focus, textarea:focus{
+    box-shadow:0 6px 18px rgba(46,139,87,0.06);
+    border-color:var(--green);
+  }
+
+  .small {
+    font-size:12px;
+    color:#6b757a;
+  }
+
+  .actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:6px;
+  }
+
+  .btn {
+    padding:10px 16px;
+    border-radius:10px;
+    border:0;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14px;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg,var(--saffron),var(--deep-saffron));
+    color:white;
+    box-shadow: 0 8px 20px rgba(230,120,40,0.16);
+  }
+  .btn-muted{
+    background:transparent;
+    color:var(--accent);
+    border:1px solid #e6eaec;
+  }
+
+  .hint { font-size:12px;color:#6b757a; }
+
+  .status {
+    margin-left:auto;
+    font-size:13px;
+    color:#2b7a68;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .error {
+    color:#b42318;
+    font-size:13px;
+  }
+
+  footer.smallprint{
+    font-size:12px;color:#6b757a;padding-top:6px;
+  }
+
+  /* Responsive */
+  @media (max-width:880px){
+    .card { grid-template-columns: 1fr; }
+    .left{ order:2; padding:20px; }
+    .right{ order:1; padding:20px; }
+  }
+</style>
+</head>
+<body>
+    <div>
+  <div class="hero-illustration" role="img" aria-label="subtle Maharashtra silhouette">
+
+  <!-- Minimal subtle Maharashtra map image -->
+  <img 
+    src="https://www.creativehatti.com/wp-content/uploads/edd/2021/05/Maharashtra-city-vector-skyline-02-large.jpg" 
+    alt="Map of Maharashtra"
+    style="width: 80%; height: 80%; object-fit: contain; opacity: 0.18; filter: saturate(60%) blur(0.4px);"
+  </div>
+
+
+
+      
+
+       
+      </div>
+
+      <div class="right">
+        <div>
+          <h2 style="margin:0 0 6px 0;font-size:20px;">Share your contact</h2>
+          <div class="hint">We will only use this to contact you. Phone number must be an Indian mobile number.</div>
+        </div>
+
+        <form id="contactForm" autocomplete="on" novalidate>
+          <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="e.g., Asha Patil" required maxlength="80" />
+            <div class="small hint">Please enter your full name.</div>
+          </div>
+
+          <div>
+            <label for="phone">Phone (Indian)</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 9XXXXXXXXX or 9XXXXXXXXX" required inputmode="tel" maxlength="15" />
+            <div class="small hint">Format: +91XXXXXXXXXX or 0XXXXXXXXXX or XXXXXXXXXX</div>
+          </div>
+
+          <div>
+            <label for="constituency">Constituency (optional)</label>
+            <input id="constituency" name="constituency" type="text" placeholder="e.g., Pune Cantonment" maxlength="120" />
+            <div class="small hint">Optional — helps with categorization.</div>
+          </div>
+
+          <div class="row" style="margin-top:6px;">
+            <div style="flex:1">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Any additional message..." style="resize:vertical"></textarea>
+            </div>
+          </div>
+
+          <div class="actions" role="group" aria-label="form actions">
+            <button id="submitBtn" type="submit" class="btn btn-primary">Send details</button>
+            <button id="clearBtn" type="button" class="btn btn-muted">Clear</button>
+            <div class="status" id="status" aria-live="polite"></div>
+          </div>
+
+          <div id="formError" class="error" role="alert" style="display:none;"></div>
+        </form>
+
+        
+      </div>
+    </div>
+  
+
+<script>
+(function(){
+  // Replace this with your webhook endpoint
+  const WEBHOOK_URL = "https://trustyourself.gravitechai.online/webhook-test/form"; // <-- REPLACE THIS
+
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const statusEl = document.getElementById('status');
+  const errorEl = document.getElementById('formError');
+
+  // Indian mobile number validation:
+  // Accepts: +91XXXXXXXXXX, 0XXXXXXXXXX, XXXXXXXXXX where X starts 6-9 and 10 digits
+  const indianPhoneRegex = /^(?:\+91|0)?[6-9]\d{9}$/;
+
+  function validateForm(data){
+    errorEl.style.display = 'none';
+    if(!data.name || data.name.trim().length < 2) {
+      return "Please enter a valid name.";
+    }
+    const rawPhone = (data.phone || "").replace(/\s|-/g,'');
+    if(!indianPhoneRegex.test(rawPhone)){
+      return "Please enter a valid Indian mobile number.";
+    }
+    return null;
+  }
+
+  function setStatus(msg, isError=false){
+    statusEl.textContent = msg || '';
+    statusEl.style.color = isError ? '#b42318' : '#2b7a68';
+  }
+
+  clearBtn.addEventListener('click', function(){
+    form.reset();
+    setStatus('');
+    errorEl.style.display = 'none';
+  });
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    submitBtn.disabled = true;
+    setStatus('Validating...');
+    errorEl.style.display = 'none';
+
+    const formData = {
+      name: document.getElementById('name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      constituency: document.getElementById('constituency').value.trim(),
+      notes: document.getElementById('notes').value.trim(),
+      ts: new Date().toISOString()
+    };
+
+    const vErr = validateForm(formData);
+    if(vErr){
+      errorEl.textContent = vErr;
+      errorEl.style.display = 'block';
+      setStatus('', true);
+      submitBtn.disabled = false;
+      return;
+    }
+
+    setStatus('Sending...');
+
+    // Prepare payload - you can adjust structure to match your webhook expectations
+    const payload = {
+      source: "maharashtra-contact-form",
+      data: {
+        name: formData.name,
+        phone: formData.phone.replace(/\s/g,''),
+        constituency: formData.constituency || null,
+        notes: formData.notes || null,
+        submitted_at: formData.ts
+      }
+    };
+
+    try {
+      const resp = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload),
+        // no-cache to try and avoid proxy caching
+        cache: "no-store"
+      });
+
+      if(!resp.ok){
+        // Try to parse response body for more context
+        let text;
+        try { text = await resp.text(); } catch(e){ text = resp.statusText; }
+        throw new Error("Server returned " + resp.status + " — " + text);
+      }
+
+      // success
+      setStatus('Submitted — thank you!');
+      form.reset();
+      submitBtn.disabled = false;
+    } catch(err){
+      console.error("Webhook submit error:", err);
+      setStatus('Failed to send. Please try again later.', true);
+      errorEl.textContent = 'Submission failed: ' + (err.message || 'Network error');
+      errorEl.style.display = 'block';
+      submitBtn.disabled = false;
+    }
+  });
+
+  // Accessibility: allow Enter to submit on phone field (not needed but handy)
+  document.getElementById('phone').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') {
+      e.preventDefault();
+      submitBtn.click();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
